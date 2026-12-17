@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:StockLinkPro.Models"
+             x:Class="StockLinkPro.MainPage"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="#F2E8CF">
+
+    <Grid>
+        <Image Source="fondo_papel.png"
+               Aspect="AspectFill"
+               Opacity="0.92" />
+
+        <Grid RowDefinitions="Auto,Auto,Auto,*"
+              Padding="16,20,16,16"
+              RowSpacing="12">
+
+            <Grid Grid.Row="0" ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                <Image Source="banner_vintage.png"
+                       HeightRequest="84"
+                       Aspect="AspectFit"
+                       HorizontalOptions="Fill" />
+
+                <Border Grid.Column="1"
+                        BackgroundColor="#5C3E2A"
+                        Stroke="#C8984A"
+                        StrokeThickness="2"
+                        StrokeShape="RoundRectangle 12"
+                        Padding="8"
+                        VerticalOptions="Center">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnIrAjustesClicked" />
+                    </Border.GestureRecognizers>
+                    <VerticalStackLayout Spacing="2" HorizontalOptions="Center">
+                        <Image Source="btn_ajustes.png"
+                               WidthRequest="40"
+                               HeightRequest="40" />
+                        <Label Text="AJUSTES"
+                               FontSize="10"
+                               FontAttributes="Bold"
+                               TextColor="#F6E8C6"
+                               HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <Border Grid.Row="1"
+                    BackgroundColor="#FAF3E0"
+                    Stroke="#7A5638"
+                    StrokeThickness="2"
+                    StrokeShape="RoundRectangle 12"
+                    Padding="14">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="ALTA DE PRODUCTO"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="#3E2723"
+                           HorizontalTextAlignment="Center" />
+
+                    <Border BackgroundColor="#FFFDF6"
+                            Stroke="#B5936B"
+                            StrokeThickness="1.5"
+                            StrokeShape="RoundRectangle 8"
+                            Padding="8,2">
+                        <Entry x:Name="EntryNombre"
+                               Placeholder="Nombre del producto"
+                               PlaceholderColor="#8D735B"
+                               TextColor="#3E2723"
+                               BackgroundColor="Transparent" />
+                    </Border>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <Border Grid.Column="0"
+                                BackgroundColor="#FFFDF6"
+                                Stroke="#B5936B"
+                                StrokeThickness="1.5"
+                                StrokeShape="RoundRectangle 8"
+                                Padding="8,2">
+                            <Entry x:Name="EntryPrecio"
+                                   Placeholder="Precio"
+                                   Keyboard="Numeric"
+                                   PlaceholderColor="#8D735B"
+                                   TextColor="#3E2723"
+                                   BackgroundColor="Transparent" />
+                        </Border>
+
+                        <Border Grid.Column="1"
+                                BackgroundColor="#FFFDF6"
+                                Stroke="#B5936B"
+                                StrokeThickness="1.5"
+                                StrokeShape="RoundRectangle 8"
+                                Padding="8,2">
+                            <Entry x:Name="EntryStock"
+                                   Placeholder="Stock"
+                                   Keyboard="Numeric"
+                                   PlaceholderColor="#8D735B"
+                                   TextColor="#3E2723"
+                                   BackgroundColor="Transparent" />
+                        </Border>
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <Border Grid.Column="0"
+                                BackgroundColor="#4A6B5D"
+                                Stroke="#C8984A"
+                                StrokeThickness="2"
+                                StrokeShape="RoundRectangle 10"
+                                Padding="10,8">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnAgregarProductoClicked" />
+                            </Border.GestureRecognizers>
+                            <HorizontalStackLayout Spacing="8"
+                                                   HorizontalOptions="Center"
+                                                   VerticalOptions="Center">
+                                <Image Source="btn_agregar.png"
+                                       WidthRequest="28"
+                                       HeightRequest="28" />
+                                <Label Text="AGREGAR"
+                                       FontSize="13"
+                                       FontAttributes="Bold"
+                                       TextColor="#F6E8C6"
+                                       VerticalTextAlignment="Center" />
+                            </HorizontalStackLayout>
+                        </Border>
+
+                        <Border Grid.Column="1"
+                                BackgroundColor="#A63A2B"
+                                Stroke="#C8984A"
+                                StrokeThickness="2"
+                                StrokeShape="RoundRectangle 10"
+                                Padding="10,8">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnComprobarStockClicked" />
+                            </Border.GestureRecognizers>
+                            <HorizontalStackLayout Spacing="8"
+                                                   HorizontalOptions="Center"
+                                                   VerticalOptions="Center">
+                                <Image Source="btn_comprobar.png"
+                                       WidthRequest="28"
+                                       HeightRequest="28" />
+                                <Label Text="COMPROBAR"
+                                       FontSize="13"
+                                       FontAttributes="Bold"
+                                       TextColor="#F6E8C6"
+                                       VerticalTextAlignment="Center" />
+                            </HorizontalStackLayout>
+                        </Border>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Grid.Row="2"
+                    BackgroundColor="#4E3129"
+                    Stroke="#C8984A"
+                    StrokeThickness="1.5"
+                    StrokeShape="RoundRectangle 8"
+                    Padding="12,6">
+                <Label x:Name="LblUmbralInfo"
+                       Text="Umbral minimo actual: 5 unidades"
+                       FontSize="13"
+                       FontAttributes="Bold"
+                       TextColor="#F6E8C6"
+                       HorizontalTextAlignment="Center" />
+            </Border>
+
+            <CollectionView Grid.Row="3"
+                            x:Name="ListaProductos"
+                            SelectionMode="None">
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout VerticalOptions="Center"
+                                         HorizontalOptions="Center"
+                                         Spacing="10"
+                                         Padding="20">
+                        <Image Source="caja_vintage.png"
+                               WidthRequest="72"
+                               HeightRequest="72"
+                               Opacity="0.7" />
+                        <Label Text="No hay productos registrados en el almacen"
+                               FontSize="14"
+                               FontAttributes="Bold"
+                               TextColor="#5C3E2A"
+                               HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Producto">
+                        <Border BackgroundColor="{Binding ColorTarjeta}"
+                                Stroke="{Binding ColorBorde}"
+                                StrokeThickness="2"
+                                StrokeShape="RoundRectangle 12"
+                                Margin="0,5"
+                                Padding="12">
+                            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                                <Image Grid.Column="0"
+                                       Source="caja_vintage.png"
+                                       WidthRequest="48"
+                                       HeightRequest="48"
+                                       VerticalOptions="Center" />
+
+                                <VerticalStackLayout Grid.Column="1"
+                                                     Spacing="3"
+                                                     VerticalOptions="Center">
+                                    <Label Text="{Binding Nombre}"
+                                           FontSize="16"
+                                           FontAttributes="Bold"
+                                           TextColor="#3E2723" />
+                                    <Label Text="{Binding PrecioTexto}"
+                                           FontSize="13"
+                                           TextColor="#5C3E2A" />
+                                    <Label Text="{Binding StockTexto}"
+                                           FontSize="13"
+                                           FontAttributes="Bold"
+                                           TextColor="#3E2723" />
+                                </VerticalStackLayout>
+
+                                <VerticalStackLayout Grid.Column="2"
+                                                     Spacing="6"
+                                                     VerticalOptions="Center"
+                                                     HorizontalOptions="End">
+                                    <Image Source="{Binding EstadoImagen}"
+                                           WidthRequest="88"
+                                           HeightRequest="44"
+                                           Aspect="AspectFit" />
+                                    <Button Text="Eliminar"
+                                            FontSize="11"
+                                            Padding="8,2"
+                                            HeightRequest="28"
+                                            BackgroundColor="#5C3E2A"
+                                            TextColor="#F6E8C6"
+                                            CornerRadius="6"
+                                            Clicked="OnEliminarProductoClicked"
+                                            CommandParameter="{Binding .}" />
+                                </VerticalStackLayout>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Grid>
+    </Grid>
+</ContentPage>
